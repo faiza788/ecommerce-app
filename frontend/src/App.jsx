@@ -10,26 +10,23 @@ export default function App() {
   const products = useSelector(state => state.products)
 
   // Load products from backend on app start
-useEffect(() => {
-  const loadProducts = async () => {
-    try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/products`
-      );
-      const data = await response.json();
+  useEffect(() => {
+    const loadProducts = async () => {
+      try {
+        const response = await fetch('/api/products');
+        const data = await response.json();
 
-      console.log("Products API response:", data);
+        console.log("Products API response:", data);
 
-      if (data.success) {
-        dispatch(setProducts(data.data));
+        if (data.success) {
+          dispatch(setProducts(data.data));
+        }
+      } catch (error) {
+        console.error('Error loading products:', error);
       }
-    } catch (error) {
-      console.error('Error loading products:', error);
-    }
-  };
-
-  loadProducts();
-}, [dispatch]);
+    };
+    loadProducts();
+  }, [dispatch]);
 
   // update tab title and scroll to top on page switch
   useEffect(() => {
