@@ -13,7 +13,8 @@ export default function App() {
   useEffect(() => {
     const loadProducts = async () => {
       try {
-        const response = await fetch('/api/products');
+        const apiUrl = import.meta.env.VITE_API_URL || 'https://ecommerce-app-e4qr.onrender.com';
+        const response = await fetch(`${apiUrl}/api/products`);
         const data = await response.json();
 
         console.log("Products API response:", data);
